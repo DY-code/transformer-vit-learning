@@ -211,3 +211,13 @@ class VisionTransformer(nn.Module):
         # x = self.head(x)
         x = self.head(x[:, 0])  # 只取分类 token
         return x
+
+
+# 创建一个随机输入（假设输入图片为224x224，3通道，batch_size=2）
+x = torch.randn(2, 3, 224, 224)
+# 实例化ViT模型
+model = VisionTransformer(img_size=224, patch_size=16, in_c=3, num_classes=1000)
+# 前向推理
+out = model(x)
+# 打印输出形状 对2张图片分别输出了1000个类别的预测分数
+print("输出形状:", out.shape)  # 期望: [2, 1000]
